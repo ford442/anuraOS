@@ -97,7 +97,7 @@ window.addEventListener("load", async () => {
 
 	(window as any).swShared = swShared;
 
-	const comlinksrc = "/libs/comlink/comlink.min.mjs";
+	const comlinksrc = (window as any).ANURA_BASE_PATH + "/libs/comlink/comlink.min.mjs";
 	const comlink = await import(comlinksrc);
 
 	let conf, milestone, instancemilestone;
@@ -107,8 +107,8 @@ window.addEventListener("load", async () => {
 		bootStrapFs = (await LocalFS.newRootOPFS()) as any;
 	}
 	try {
-		conf = await (await fetch("/config.json")).json();
-		milestone = await (await fetch("/MILESTONE")).text();
+		conf = await (await fetch("config.json")).json();
+		milestone = await (await fetch("MILESTONE")).text();
 
 		console.debug("writing config??");
 		await bootStrapFs.promises.writeFile(
@@ -171,7 +171,7 @@ window.addEventListener("load", async () => {
 
 	navigator.serviceWorker.addEventListener("controllerchange", initComlink);
 
-	await navigator.serviceWorker.register("/anura-sw.js");
+	await navigator.serviceWorker.register("anura-sw.js");
 	initComlink();
 
 	navigator.serviceWorker.addEventListener("message", (event) => {
@@ -336,7 +336,7 @@ window.addEventListener("load", async () => {
 		}
 	});
 
-	if ((await fetch("/fs/")).status !== 404) {
+	if ((await fetch("fs/")).status !== 404) {
 		try {
 			const files = await anura.fs.promises.readdir(directories["init"]);
 			if (files) {
@@ -680,7 +680,7 @@ async function bootx86() {
 async function bootUserCustomizations() {
 	const directories = anura.settings.get("directories");
 	console.debug("directories", directories);
-	if ((await fetch("/fs/")).status === 404) {
+	if ((await fetch("fs/")).status === 404) {
 		// Safe mode
 		// Register recovery helper app
 		const recovery = new RecoveryApp();
