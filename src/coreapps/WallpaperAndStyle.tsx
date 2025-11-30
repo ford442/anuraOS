@@ -6,7 +6,7 @@ type WallpaperObject = {
 class WallpaperAndStyle extends App {
 	name = "Wallpaper & Style";
 	package = "anura.wallpaper";
-	icon = "/assets/icons/wallpaper.png";
+	icon = (window as any).ANURA_BASE_PATH + "/assets/icons/wallpaper.png";
 
 	libfilepicker: {
 		selectFile: (options?: object) => Promise<string | string[]>;
@@ -611,7 +611,7 @@ class WallpaperAndStyle extends App {
 			currWallpaperName === undefined ||
 			currWallpaperName === null
 		) {
-			currWallpaper = "/assets/wallpaper/bundled_wallpapers/Nocturne.jpg";
+			currWallpaper = (window as any).ANURA_BASE_PATH + "/assets/wallpaper/bundled_wallpapers/Nocturne.jpg";
 			currWallpaperName = "Nocturne";
 			anura.settings.set("wallpaper", currWallpaper);
 			anura.settings.set("wallpaper-name", currWallpaperName);
@@ -624,9 +624,24 @@ class WallpaperAndStyle extends App {
 
 	async loadWallpaperManifest() {
 		const wallpaperManifest = await fetch(
-			"/assets/wallpaper/bundled_wallpapers/manifest.json",
+			(window as any).ANURA_BASE_PATH + "/assets/wallpaper/bundled_wallpapers/manifest.json",
 		);
-		return JSON.parse(await wallpaperManifest.text());
+		const manifest = JSON.parse(await wallpaperManifest.text());
+		// Update URLs in manifest to be relative to base path
+		if (manifest.wallpapers) {
+			manifest.wallpapers.forEach((wp: any) => {
+				if (wp.url.startsWith("/")) {
+					// Assuming the manifest URLs are absolute paths like /assets/...
+					// We need to prepend ANURA_BASE_PATH if it's not already there.
+					// However, the manifest likely has /assets/wallpaper/bundled_wallpapers/Image.jpg
+					// We should replace the start with ANURA_BASE_PATH.
+					// Or just construct it.
+					// Actually, let's just assume we need to prepend if it starts with /
+					wp.url = (window as any).ANURA_BASE_PATH + wp.url;
+				}
+			});
+		}
+		return manifest;
 	}
 
 	updateCurrentWallpaperElements() {

@@ -223,7 +223,7 @@ const SettingText: Component<{
 class SettingsApp extends App {
 	name = "Settings";
 	package = "anura.settings";
-	icon = "/assets/icons/settings.png";
+	icon = (window as any).ANURA_BASE_PATH + "/assets/icons/settings.png";
 	win: WMWindow;
 
 	constructor() {
@@ -434,11 +434,11 @@ class SettingsApp extends App {
 														screen_container: anura.x86!.screen_container,
 
 														initrd: {
-															url: "/x86images/resizefs.img",
+															url: (window as any).ANURA_BASE_PATH + "/x86images/resizefs.img",
 														},
 
 														bzimage: {
-															url: "/x86images/bzResize",
+															url: (window as any).ANURA_BASE_PATH + "/x86images/bzResize",
 															async: false,
 														},
 														hda: {
@@ -450,10 +450,10 @@ class SettingsApp extends App {
 															"random.trust_cpu=on 8250.nr_uarts=10 spectre_v2=off pti=off",
 
 														bios: {
-															url: "/bios/seabios.bin",
+															url: (window as any).ANURA_BASE_PATH + "/bios/seabios.bin",
 														},
 														vga_bios: {
-															url: "/bios/vgabios.bin",
+															url: (window as any).ANURA_BASE_PATH + "/bios/vgabios.bin",
 														},
 														autostart: true,
 														uart1: true,

@@ -2,7 +2,7 @@
  * Export helpful global objects from the anura top level window
  */
 class AnuraGlobalsLib extends Lib {
-	icon = "/assets/icons/generic.svg";
+	icon = (window as any).ANURA_BASE_PATH + "/assets/icons/generic.svg";
 	package = "anura.globalscope";
 	name = "Anura Global Objects";
 	latestVersion = anura.version.pretty;
