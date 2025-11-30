@@ -2,7 +2,7 @@
 class BrowserLib extends Lib {
 	name = "Anura Browser Lib";
 	package = "anura.libbrowser";
-	icon = "/assets/chrome.svg";
+	icon = (window as any).ANURA_BASE_PATH + "/assets/chrome.svg";
 
 	events: {
 		openTab?: (path: string, callback?: () => void) => void;

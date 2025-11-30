@@ -8,7 +8,7 @@ type ProgressObject = {
 class Dialog extends App {
 	name = "Anura Dialog";
 	package = "anura.dialog";
-	icon = "/assets/icons/generic.svg";
+	icon = (window as any).ANURA_BASE_PATH + "/assets/icons/generic.svg";
 	source: string;
 	hidden = true;
 

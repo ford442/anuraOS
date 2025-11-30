@@ -1,7 +1,7 @@
 class BrowserApp extends App {
 	name = "Anura Browser";
 	package = "anura.browser";
-	icon = "/assets/icons/chrome.svg";
+	icon = (window as any).ANURA_BASE_PATH + "/assets/icons/chrome.svg";
 	source: string;
 	lib: BrowserLib;
 	lastWindow: WMWindow | undefined;

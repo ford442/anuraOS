@@ -59,7 +59,7 @@ class ShortcutApp extends App implements AnuraShortcut {
 
 	name = "Shortcut";
 	package = "anura.shortcut";
-	icon = "/assets/icons/generic.svg";
+	icon = (window as any).ANURA_BASE_PATH + "/assets/icons/generic.svg";
 	console = false;
 	command =
 		'/usr/bin/vista.ajs --alert --message "Anura Shortcuts: This shortcut is not configured properly." --title Error';

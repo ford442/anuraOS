@@ -97,7 +97,7 @@ window.addEventListener("load", async () => {
 
 	(window as any).swShared = swShared;
 
-	const comlinksrc = "/libs/comlink/comlink.min.mjs";
+	const comlinksrc = (window as any).ANURA_BASE_PATH + "/libs/comlink/comlink.min.mjs";
 	const comlink = await import(comlinksrc);
 
 	let conf, milestone, instancemilestone;
@@ -107,8 +107,8 @@ window.addEventListener("load", async () => {
 		bootStrapFs = (await LocalFS.newRootOPFS()) as any;
 	}
 	try {
-		conf = await (await fetch("/config.json")).json();
-		milestone = await (await fetch("/MILESTONE")).text();
+		conf = await (await fetch((window as any).ANURA_BASE_PATH + "/config.json")).json();
+		milestone = await (await fetch((window as any).ANURA_BASE_PATH + "/MILESTONE")).text();
 
 		console.debug("writing config??");
 		await bootStrapFs.promises.writeFile(
@@ -162,17 +162,29 @@ window.addEventListener("load", async () => {
 
 		comlink.expose(swShared, port1);
 
-		navigator.serviceWorker.controller!.postMessage(msg, [port2]);
-		if (swShared.anura)
-			navigator.serviceWorker.controller!.postMessage({
-				anura_target: "anura.nohost.set",
-			});
+		if (navigator.serviceWorker.controller) {
+			navigator.serviceWorker.controller.postMessage(msg, [port2]);
+			if (swShared.anura)
+				navigator.serviceWorker.controller.postMessage({
+					anura_target: "anura.nohost.set",
+				});
+		} else {
+			const onControllerChange = () => {
+				navigator.serviceWorker.controller!.postMessage(msg, [port2]);
+				if (swShared.anura)
+					navigator.serviceWorker.controller!.postMessage({
+						anura_target: "anura.nohost.set",
+					});
+				navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+			};
+			navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
+		}
 	}
 
 	navigator.serviceWorker.addEventListener("controllerchange", initComlink);
 
-	await navigator.serviceWorker.register("/anura-sw.js");
-	initComlink();
+	await navigator.serviceWorker.register("anura-sw.js");
+	if (navigator.serviceWorker.controller) initComlink();
 
 	navigator.serviceWorker.addEventListener("message", (event) => {
 		if (event.data.anura_target === "anura.sw.reinit") initComlink(); // this could accidentally be run twice but realistically there aren't any consequences for doing so
@@ -336,7 +348,7 @@ window.addEventListener("load", async () => {
 		}
 	});
 
-	if ((await fetch("/fs/")).status !== 404) {
+	if ((await fetch((window as any).ANURA_BASE_PATH + "/fs/")).status !== 404) {
 		try {
 			const files = await anura.fs.promises.readdir(directories["init"]);
 			if (files) {
@@ -680,7 +692,7 @@ async function bootx86() {
 async function bootUserCustomizations() {
 	const directories = anura.settings.get("directories");
 	console.debug("directories", directories);
-	if ((await fetch("/fs/")).status === 404) {
+	if ((await fetch((window as any).ANURA_BASE_PATH + "/fs/")).status === 404) {
 		// Safe mode
 		// Register recovery helper app
 		const recovery = new RecoveryApp();
@@ -744,7 +756,7 @@ async function bootUserCustomizations() {
 		if (files === undefined) return;
 		for (const file of files) {
 			try {
-				await anura.registerExternalLib(`/fs/${directories["libs"]}/${file}/`);
+				await anura.registerExternalLib(`${(window as any).ANURA_BASE_PATH}/fs/${directories["libs"]}/${file}/`);
 			} catch (e) {
 				anura.logger.error("Anura failed to load a lib", e);
 			}
@@ -764,7 +776,7 @@ async function bootUserCustomizations() {
 				if (type === "DIRECTORY") {
 					try {
 						await anura.registerExternalApp(
-							`/fs/${directories["apps"]}/${file}/`,
+							`${(window as any).ANURA_BASE_PATH}/fs/${directories["apps"]}/${file}/`,
 						);
 					} catch (e) {
 						anura.logger.error("Anura failed to load an app", e);

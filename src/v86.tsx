@@ -269,15 +269,15 @@ class V86Backend {
 		const sh = new fs.Shell();
 
 		this.emulator = new V86({
-			wasm_path: "/lib/v86.wasm",
+			wasm_path: (window as any).ANURA_BASE_PATH + "/lib/v86.wasm",
 			memory_size: anura.settings.get("x86-memory") * 1024 * 1024,
 			vga_memory_size: 8 * 1024 * 1024,
 			screen_container: this.screen_container,
 			initrd: {
-				url: "/fs/boot/initrd.img",
+				url: (window as any).ANURA_BASE_PATH + "/fs/boot/initrd.img",
 			},
 			bzimage: {
-				url: "/fs/boot/bzimage",
+				url: (window as any).ANURA_BASE_PATH + "/fs/boot/bzimage",
 				async: false,
 			},
 
@@ -290,8 +290,8 @@ class V86Backend {
 				"rw init=/sbin/init root=/dev/sda rootfstype=ext4 random.trust_cpu=on 8250.nr_uarts=10 spectre_v2=off pti=off mitigations=off ipv6.disable=1",
 			filesystem: { fs, sh, Path, Buffer },
 
-			bios: { url: "/bios/seabios.bin" },
-			vga_bios: { url: "/bios/vgabios.bin" },
+			bios: { url: (window as any).ANURA_BASE_PATH + "/bios/seabios.bin" },
+			vga_bios: { url: (window as any).ANURA_BASE_PATH + "/bios/vgabios.bin" },
 			net_device: {
 				relay_url: anura.wsproxyURL
 					.replace("ws://", "wisp://")
