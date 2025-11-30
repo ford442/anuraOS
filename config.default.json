@@ -23,7 +23,8 @@
 		"applist": ["anura.browser", "anura.settings", "anura.fsapp"],
 		"clampWindows": true,
 		"launcher-keybind": true,
-		"relay-url": "wss://relay.widgetry.org/"
+		"relay-url": "wss://huggingface.co/spaces/ford442/anura-wisp",
+		"wisp-url": "wss://huggingface.co/spaces/ford442/anura-wisp"
 	},
 	"x86": {
 		"alpine": {

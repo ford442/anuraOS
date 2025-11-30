@@ -1,7 +1,7 @@
 class Networking {
 	libcurl: any;
-	libcurl_src = "/libs/libcurl/libcurl.mjs";
-	libcurl_wasm = "/libs/libcurl/libcurl.wasm";
+	libcurl_src = (window as any).ANURA_BASE_PATH + "/libs/libcurl/libcurl.mjs";
+	libcurl_wasm = (window as any).ANURA_BASE_PATH + "/libs/libcurl/libcurl.wasm";
 	external = {
 		fetch: window.fetch, // Default until another thing is registered ig
 	};
